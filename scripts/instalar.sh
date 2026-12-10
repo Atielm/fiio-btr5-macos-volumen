@@ -5,8 +5,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-uid_of() {  # Core Audio UID of the first output device whose name contains $1
-  swift tools/coreaudio_probe.swift "$1" 2>/dev/null | awk -F': ' '/  UID:/ {print $2; exit}'
+uid_of() {  # UID of the first USB output whose name contains $1 (USB only: the proxy may be named after it)
+  swift tools/coreaudio_probe.swift "$1" 2>/dev/null | awk -F': ' '/  UID:/ {u=$2} /  transport: usb/ && u {print u; exit}'
 }
 
 echo "1/4 Proxy Audio Device"
@@ -24,12 +24,13 @@ btr5=$(uid_of "BTR5")
 [ -n "$btr5" ] || { echo "    No encuentro el BTR5. Conéctalo por USB-C y vuelve a correr este script."; exit 1; }
 echo "    $btr5"
 
-echo "3/4 Proxy -> BTR5, 48 kHz / 32 bit"
-swift tools/proxy_config.swift "outputDevice=$btr5" outputDeviceHideWhenUnavailable=1 outputDeviceBufferFrameSize=512
+echo "3/4 Proxy \"FiiO BTR5 · volumen\" -> BTR5, 48 kHz / 32 bit"
+swift tools/proxy_config.swift "outputDevice=$btr5" outputDeviceHideWhenUnavailable=1 outputDeviceBufferFrameSize=512 \
+  "deviceName=FiiO BTR5 · volumen"
 swift tools/set_format.swift "$btr5" 48000 32
 swift tools/set_format.swift ProxyAudioDevice_UID 48000
 
-echo "4/4 Salida del Mac = Proxy Audio Device, volumen 50 %"
+echo "4/4 Salida del Mac = FiiO BTR5 · volumen, al 50 %"
 swift tools/set_output.swift ProxyAudioDevice_UID 0.5
 
 echo "Listo. Usa las teclas de volumen y mute del Mac."

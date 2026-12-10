@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-btr5=$(swift tools/coreaudio_probe.swift "BTR5" 2>/dev/null | awk -F': ' '/  UID:/ {print $2; exit}')
+btr5=$(swift tools/coreaudio_probe.swift "BTR5" 2>/dev/null | awk -F': ' '/  UID:/ {u=$2} /  transport: usb/ && u {print u; exit}')
 if [ -n "$btr5" ]; then
   swift tools/set_output.swift "$btr5"
 else

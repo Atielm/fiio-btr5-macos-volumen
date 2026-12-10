@@ -68,12 +68,19 @@ mismo problema con el BTR5. Una regresión de macOS 26.4 que pone gris el slider
 | Ajuste | Valor | Por qué |
 |---|---|---|
 | Destino del proxy | FiiO BTR5 | — |
+| Nombre del proxy | FiiO BTR5 · volumen | Aparece junto al BTR5 en las listas de salida y dice cuál es la que tiene volumen |
 | Buffer | 512 frames (10.7 ms a 48 kHz) | Valor por defecto; sin cortes |
 | Activo | "When user is not idle" (defecto) | Se detiene cuando no suena nada |
 | Ocultar si no está el BTR5 | Sí | Al desconectarlo, macOS vuelve a los altavoces |
 | BTR5 | 48 kHz, 32 bit | Sin conversión de frecuencia en llamadas; volumen digital sin perder resolución |
 | Proxy | 48 kHz (float 32 bit interno) | Igual que el BTR5 |
 | Salida del Mac | Proxy Audio Device, 50 % | — |
+
+Configuración sin la app de ajustes: el driver solo acepta cambios de un proceso que primero
+escribe su pid en la propiedad *identify* del box `ProxyAudioBox_UID`. Si otro proceso escribe
+`clave=valor` en el nombre del box, solo renombra el box y no cambia nada (ver
+`SetBoxPropertyData` en `ProxyAudioDevice.cpp`). `tools/proxy_config.swift` sigue ese protocolo y
+lee cada ajuste de vuelta.
 
 Después de instalar, el probe muestra en el proxy `class=vlme` (L y R) y `class=mute`, los dos
 `settable`. Consumo medido del proceso del proxy: 0.4 % de CPU y ~12 MB de RAM.
@@ -125,6 +132,6 @@ se pierde audio de las apps.
 
 ## 6. Pendiente y límites
 
-- No se probó qué pasa al reiniciar el Mac o reconectar el BTR5. macOS suele recordar el formato
-  por dispositivo, pero hay que confirmarlo. Si se pierde, `./scripts/instalar.sh` lo vuelve a aplicar.
+- Reconectar el BTR5: **probado**. Mantiene 48 kHz / 32 bit y el proxy vuelve a ser la salida.
+- No se probó reiniciar el Mac. Si se pierde algún ajuste, `./scripts/instalar.sh` lo vuelve a aplicar.
 - `tools/echo_check.py` usa un umbral fijo de 10× el piso, ajustado con grabaciones en Opus.

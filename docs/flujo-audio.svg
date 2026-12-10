@@ -12,10 +12,10 @@
   <text x="100" y="112" text-anchor="middle" fill="#444">Zoom, Meet, YouTube…</text>
 
   <rect x="240" y="40" width="200" height="110" rx="10" fill="#e9f8ee" stroke="#2e9a56"/>
-  <text x="340" y="72" text-anchor="middle" font-weight="600">Proxy Audio Device</text>
+  <text x="340" y="72" text-anchor="middle" font-weight="600">FiiO BTR5 · volumen</text>
   <text x="340" y="96" text-anchor="middle" fill="#444">volumen + mute</text>
   <text x="340" y="118" text-anchor="middle" fill="#444">(teclas del Mac)</text>
-  <text x="340" y="138" text-anchor="middle" fill="#777" font-size="12">48 kHz · float 32 bit</text>
+  <text x="340" y="138" text-anchor="middle" fill="#777" font-size="12">Proxy Audio Device · 48 kHz</text>
 
   <rect x="500" y="60" width="150" height="70" rx="10" fill="#fff6e5" stroke="#d48a00"/>
   <text x="575" y="90" text-anchor="middle" font-weight="600">FiiO BTR5</text>

@@ -26,7 +26,8 @@ computador al máximo y regular en el BTR5. Detalle y fuentes en [docs/NOTAS.md]
 ## ✅ La solución
 
 **Proxy Audio Device** crea una salida virtual que **sí tiene volumen y mute** y reenvía todo al
-BTR5. macOS controla esa salida con las teclas de siempre.
+BTR5. macOS controla esa salida con las teclas de siempre. El instalador la llama
+**"FiiO BTR5 · volumen"**.
 
 | | |
 |---|---|
@@ -35,6 +36,7 @@ BTR5. macOS controla esa salida con las teclas de siempre.
 | 🛡️ Seguridad | Sin extensiones de kernel, sin tocar SIP |
 | ⚡ Consumo medido | ~0.4 % de CPU y ~12 MB de RAM mientras suena |
 | 🔌 Si desconectas el BTR5 | El proxy se oculta y macOS vuelve a los altavoces |
+| 🔁 Al reconectar | Mantiene 48 kHz / 32 bit y vuelve a ser la salida (probado) |
 
 ### Por qué 48 kHz / 32 bit
 
@@ -59,9 +61,13 @@ El script:
 
 1. Instala `proxy-audio-device` con Homebrew y reinicia Core Audio. Pide tu clave una vez y el
    sonido se corta unos segundos.
-2. Apunta el proxy al BTR5, con buffer de 512 y "ocultar si se desconecta".
+2. Apunta el proxy al BTR5 y lo llama "FiiO BTR5 · volumen", con buffer de 512 y "ocultar si se
+   desconecta". Lee cada ajuste de vuelta para confirmar que quedó aplicado.
 3. Pone el BTR5 en 48 kHz / 32 bit, y el proxy en 48 kHz.
 4. Deja el proxy como salida del Mac, al 50 %.
+
+> 💡 En Zoom, Meet o WhatsApp vas a ver dos salidas: **FiiO BTR5** y **FiiO BTR5 · volumen**.
+> Elige **FiiO BTR5 · volumen**, o "Igual que el sistema". Si eliges la otra, pierdes las teclas.
 
 Puedes correrlo de nuevo cuando quieras: lo que ya está instalado no se reinstala.
 
@@ -121,7 +127,7 @@ python3 tools/echo_check.py grabacion.webm
 | `tools/coreaudio_probe.swift` | Solo lectura: volumen, mute, canales, frecuencias y formato de cada salida |
 | `tools/set_format.swift` | Fija la frecuencia y los bits de un dispositivo |
 | `tools/set_output.swift` | Elige la salida del Mac y, si quieres, su volumen |
-| `tools/proxy_config.swift` | Configura el proxy sin abrir su app (destino, buffer, ocultar) |
+| `tools/proxy_config.swift` | Configura el proxy sin abrir su app (destino, nombre, buffer, ocultar) y lo verifica; sin argumentos muestra la configuración |
 | `tools/echo_check.py` | Detecta una copia con eco en una grabación (requiere ffmpeg y numpy) |
 
 Ejemplo:

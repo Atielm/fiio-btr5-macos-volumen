@@ -6,3 +6,5 @@ pruebas/
 # Machine-specific notes (paths and private projects).
 LOCAL.md
 .DS_Store
+# Local tool caches.
+.atl/
