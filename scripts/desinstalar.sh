@@ -1,0 +1,19 @@
+#!/bin/sh
+# Undoes instalar.sh: sends audio straight to the BTR5 again and removes Proxy Audio Device.
+# The BTR5 keeps 48 kHz / 32 bit; to go back: swift tools/set_format.swift "<UID>" 44100 16
+set -eu
+cd "$(dirname "$0")/.."
+
+btr5=$(swift tools/coreaudio_probe.swift "BTR5" 2>/dev/null | awk -F': ' '/  UID:/ {print $2; exit}')
+if [ -n "$btr5" ]; then
+  swift tools/set_output.swift "$btr5"
+else
+  echo "BTR5 no conectado: macOS elegirá otra salida."
+fi
+
+if brew list --cask proxy-audio-device >/dev/null 2>&1; then
+  brew uninstall --cask proxy-audio-device
+fi
+echo "Reiniciando Core Audio (pide tu clave; el sonido se corta unos segundos)"
+sudo killall coreaudiod
+echo "Listo. El volumen vuelve a controlarse solo desde el BTR5."

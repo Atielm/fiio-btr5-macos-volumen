@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="14">
+  <title>Flujo de audio: apps, Proxy Audio Device, FiiO BTR5 y grabador</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="880" height="330" fill="#ffffff"/>
+
+  <rect x="20" y="60" width="160" height="70" rx="10" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="100" y="90" text-anchor="middle" font-weight="600">Apps</text>
+  <text x="100" y="112" text-anchor="middle" fill="#444">Zoom, Meet, YouTube…</text>
+
+  <rect x="240" y="40" width="200" height="110" rx="10" fill="#e9f8ee" stroke="#2e9a56"/>
+  <text x="340" y="72" text-anchor="middle" font-weight="600">Proxy Audio Device</text>
+  <text x="340" y="96" text-anchor="middle" fill="#444">volumen + mute</text>
+  <text x="340" y="118" text-anchor="middle" fill="#444">(teclas del Mac)</text>
+  <text x="340" y="138" text-anchor="middle" fill="#777" font-size="12">48 kHz · float 32 bit</text>
+
+  <rect x="500" y="60" width="150" height="70" rx="10" fill="#fff6e5" stroke="#d48a00"/>
+  <text x="575" y="90" text-anchor="middle" font-weight="600">FiiO BTR5</text>
+  <text x="575" y="112" text-anchor="middle" fill="#444">USB · 48 kHz · 32 bit</text>
+
+  <rect x="710" y="60" width="150" height="70" rx="10" fill="#f4f4f4" stroke="#777"/>
+  <text x="785" y="90" text-anchor="middle" font-weight="600">Audífonos</text>
+  <text x="785" y="112" text-anchor="middle" fill="#444">con cable</text>
+
+  <line x1="180" y1="95" x2="236" y2="95" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="440" y1="95" x2="496" y2="95" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="650" y1="95" x2="706" y2="95" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <text x="468" y="172" text-anchor="middle" fill="#777" font-size="12">reenvío desde</text>
+  <text x="468" y="188" text-anchor="middle" fill="#777" font-size="12">Core-Audio-Driver-Service.helper</text>
+
+  <rect x="20" y="230" width="420" height="80" rx="10" fill="#fdeeee" stroke="#c0392b"/>
+  <text x="230" y="260" text-anchor="middle" font-weight="600">Grabador (process tap global)</text>
+  <text x="230" y="282" text-anchor="middle" fill="#444">capta las apps ✔ · excluye el helper ✘</text>
+  <text x="230" y="300" text-anchor="middle" fill="#777" font-size="12">sin exclusión: copia con eco de 25-30 ms</text>
+  <line x1="100" y1="130" x2="100" y2="226" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+</svg>

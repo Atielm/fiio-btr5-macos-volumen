@@ -1,0 +1,8 @@
+# Local test recordings: they hold room audio from the microphone and copyrighted video audio.
+pruebas/
+*.webm
+*.wav
+*.f32
+# Machine-specific notes (paths and private projects).
+LOCAL.md
+.DS_Store
