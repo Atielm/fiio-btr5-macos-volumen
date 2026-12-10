@@ -36,7 +36,8 @@ BTR5. macOS controla esa salida con las teclas de siempre. El instalador la llam
 | 🛡️ Seguridad | Sin extensiones de kernel, sin tocar SIP |
 | ⚡ Consumo medido | ~0.4 % de CPU y ~12 MB de RAM mientras suena |
 | 🔌 Si desconectas el BTR5 | El proxy se oculta y macOS vuelve a los altavoces |
-| 🔁 Al reconectar | Mantiene 48 kHz / 32 bit y vuelve a ser la salida (probado) |
+| 🔁 Al reconectar o reiniciar | Mantiene 48 kHz / 32 bit, el nombre y la salida (probado) |
+| 🩹 Si tras reiniciar no aparece | Desenchufa y vuelve a conectar el BTR5 |
 
 ### Por qué 48 kHz / 32 bit
 

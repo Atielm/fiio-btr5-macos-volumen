@@ -133,5 +133,10 @@ se pierde audio de las apps.
 ## 6. Pendiente y límites
 
 - Reconectar el BTR5: **probado**. Mantiene 48 kHz / 32 bit y el proxy vuelve a ser la salida.
-- No se probó reiniciar el Mac. Si se pierde algún ajuste, `./scripts/instalar.sh` lo vuelve a aplicar.
+- Reiniciar el Mac: **probado**. Se mantienen la configuración del proxy, el nombre, los 48 kHz / 32 bit
+  del BTR5 y la salida al 50 %. La exclusión del helper en el grabador sigue funcionando: con ruido
+  al 75 %, el pico queda en 0.0090 y el piso en 0.0015.
+- Después de ese reinicio, macOS no detectó el BTR5 por USB hasta desenchufarlo y volver a
+  conectarlo. No apareció ningún aviso de accesorio y el log del sistema no muestra un bloqueo:
+  la causa es desconocida.
 - `tools/echo_check.py` usa un umbral fijo de 10× el piso, ajustado con grabaciones en Opus.
