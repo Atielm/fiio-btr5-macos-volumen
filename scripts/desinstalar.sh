@@ -11,6 +11,11 @@ else
   echo "BTR5 no conectado: macOS elegirá otra salida."
 fi
 
+label=io.github.atielm.fiio-btr5-agent
+launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+rm -f "$HOME/Library/LaunchAgents/$label.plist"
+rm -rf "$HOME/Library/Application Support/fiio-btr5"
+
 if brew list --cask proxy-audio-device >/dev/null 2>&1; then
   brew uninstall --cask proxy-audio-device
 fi

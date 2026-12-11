@@ -82,6 +82,32 @@ escribe su pid en la propiedad *identify* del box `ProxyAudioBox_UID`. Si otro p
 `SetBoxPropertyData` en `ProxyAudioDevice.cpp`). `tools/proxy_config.swift` sigue ese protocolo y
 lee cada ajuste de vuelta.
 
+### Cambio de puerto USB-C
+
+macOS arma el UID del BTR5 con el *location ID* del puerto USB, porque el BTR5 no publica número de
+serie. Cada puerto da otro UID (MacBook Pro, diciembre 2026):
+
+| Puerto | UID |
+|---|---|
+| Izquierdo, junto al jack 3.5 | `AppleUSBAudioEngine:FiiO:FiiO BTR5:1100000:1` |
+| Izquierdo, junto al MagSafe | `AppleUSBAudioEngine:FiiO:FiiO BTR5:100000:1` |
+| Derecho, entre HDMI y SD | `AppleUSBAudioEngine:FiiO:FiiO BTR5:2100000:1` |
+
+El proxy busca su destino por UID exacto (`findTargetOutputAudioDevice` en `ProxyAudioDevice.cpp`):
+en otro puerto no lo encuentra y se oculta. Core Audio también guarda el formato por UID, así que en
+un puerto nuevo el BTR5 parte en 44.1 kHz / 16 bit. El *model UID* sí es igual en los tres puertos:
+`FiiO BTR5:2972:0047` (nombre, vendor ID y product ID).
+
+`tools/btr5_agent.swift` corre como LaunchAgent (`io.github.atielm.fiio-btr5-agent`). Escucha los
+cambios de la lista de dispositivos, sin polling. Si el proxy apunta a un UID viejo, pone el BTR5 en
+48 kHz / 32 bit, cambia el destino del proxy y lo deja como salida. Registro en
+`~/Library/Logs/fiio-btr5-agent.log`.
+
+El arreglo de fondo está en el driver y espera revisión:
+[proxy-audio-device#71](https://github.com/briankendall/proxy-audio-device/pull/71). Busca el
+dispositivo ignorando el location ID y reintenta cada 5 s si no está. Si se integra, el agente solo
+haría falta para el formato.
+
 Después de instalar, el probe muestra en el proxy `class=vlme` (L y R) y `class=mute`, los dos
 `settable`. Consumo medido del proceso del proxy: 0.4 % de CPU y ~12 MB de RAM.
 
@@ -133,6 +159,8 @@ se pierde audio de las apps.
 ## 6. Pendiente y límites
 
 - Reconectar el BTR5: **probado**. Mantiene 48 kHz / 32 bit y el proxy vuelve a ser la salida.
+- Cambiar de puerto USB-C con el agente: **probado** en los tres puertos. En 1 a 3 s el proxy apunta al
+  UID nuevo y vuelve a ser la salida; en un puerto nuevo el BTR5 pasa de 44.1 kHz / 16 bit a 48 kHz / 32 bit.
 - Reiniciar el Mac: **probado**. Se mantienen la configuración del proxy, el nombre, los 48 kHz / 32 bit
   del BTR5 y la salida al 50 %. La exclusión del helper en el grabador sigue funcionando: con ruido
   al 75 %, el pico queda en 0.0090 y el piso en 0.0015.
